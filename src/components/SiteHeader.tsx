@@ -31,6 +31,8 @@ export function SiteHeader() {
         <nav className="flex items-center gap-1.5">
           <CommandPalette />
           <Button asChild variant="ghost" size="sm" className="hidden sm:inline-flex"><Link to="/builders">Builders</Link></Button>
+          <Button asChild variant="ghost" size="sm" className="hidden md:inline-flex"><Link to="/bounties">Bounties</Link></Button>
+          <Button asChild variant="ghost" size="sm" className="hidden md:inline-flex"><Link to="/org">Portfolios</Link></Button>
           {user && <Button asChild variant="ghost" size="sm"><Link to="/dashboard">Dashboard</Link></Button>}
           {user && <NotificationBell userId={user.id} />}
           <Button asChild size="sm">

@@ -18,3 +18,6 @@
 - Ecosystem jobs use Inngest signed handlers, bounded batches, database leases, durable completion markers, and persisted pause reasons. Why: concurrent schedules and retries must not duplicate work.
 - Cofounder terms and checklists use participant-scoped data; invitation and Instant Apply eligibility is enforced by database RPCs. Why: browser controls are not an authorization boundary.
 - Sample builders and listings are explicitly labelled and excluded from real invitations, matching digests, and automated synchronization. Why: fictional metrics must not be presented as verified evidence.
+- Workspace access, bounty transitions, scout queueing and merger decisions are enforced by security-definer RPCs; workspace roles live only in `workspace_members`. Why: enterprise permissions cannot depend on browser state.
+- Verifiable credentials are issued only by service-role RPCs from stored verified events and are immutable by trigger. Why: hashes must remain deterministic audit evidence.
+- Scout runs are founder-triggered, leased, capped per run, and paused durably on failure; drafts require review and outreach stays off-platform. Why: bounded AI cost and no automated unsolicited contact.
