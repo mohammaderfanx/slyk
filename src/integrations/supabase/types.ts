@@ -21,6 +21,7 @@ export type Database = {
           score: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           builder_id: string
           project_id: string
@@ -66,6 +67,7 @@ export type Database = {
           skill: string
           subject_id: string
         }
+        ComputedFields: never
         Insert: {
           author_id: string
           created_at?: string
@@ -113,6 +115,7 @@ export type Database = {
           id: string
           project_id: string
         }
+        ComputedFields: never
         Insert: {
           builder_id: string
           created_at?: string
@@ -151,21 +154,22 @@ export type Database = {
       }
       builder_passports: {
         Row: {
-          contribution_graph: Json
+          contribution_graph: NonNullable<Json>
           headline: string
           is_demo: boolean
           user_id: string
           username: string
         }
+        ComputedFields: never
         Insert: {
-          contribution_graph?: Json
+          contribution_graph?: NonNullable<Json>
           headline?: string
           is_demo?: boolean
           user_id: string
           username: string
         }
         Update: {
-          contribution_graph?: Json
+          contribution_graph?: NonNullable<Json>
           headline?: string
           is_demo?: boolean
           user_id?: string
@@ -191,6 +195,7 @@ export type Database = {
           user_id: string
           weekly_digest: boolean
         }
+        ComputedFields: never
         Insert: {
           available?: boolean
           digest_email?: string | null
@@ -230,6 +235,7 @@ export type Database = {
           user_id: string
           verified_at: string
         }
+        ComputedFields: never
         Insert: {
           claim_type: Database["public"]["Enums"]["credential_claim"]
           event_id: string
@@ -270,6 +276,7 @@ export type Database = {
           timezone_overlap_min: number
           vesting_schedule: string
         }
+        ComputedFields: never
         Insert: {
           equity_range_offered?: string
           id?: string
@@ -313,6 +320,7 @@ export type Database = {
           user_id: string
           vesting: boolean
         }
+        ComputedFields: never
         Insert: {
           ip_assignment?: boolean
           request_id: string
@@ -357,6 +365,7 @@ export type Database = {
           role_offered: string
           status: Database["public"]["Enums"]["request_status"]
         }
+        ComputedFields: never
         Insert: {
           applicant_id: string
           created_at?: string
@@ -408,21 +417,22 @@ export type Database = {
       credential_verified_events: {
         Row: {
           event_id: string
-          payload: Json
+          payload: NonNullable<Json>
           source: string
           user_id: string
           verified_at: string
         }
+        ComputedFields: never
         Insert: {
           event_id: string
-          payload: Json
+          payload: NonNullable<Json>
           source: string
           user_id: string
           verified_at?: string
         }
         Update: {
           event_id?: string
-          payload?: Json
+          payload?: NonNullable<Json>
           source?: string
           user_id?: string
           verified_at?: string
@@ -444,6 +454,7 @@ export type Database = {
           id: number
           project_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           event_type: string
@@ -479,6 +490,7 @@ export type Database = {
           item_key: string
           job_name: string
         }
+        ComputedFields: never
         Insert: {
           completed_at?: string
           item_key: string
@@ -499,6 +511,7 @@ export type Database = {
           paused: boolean
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           lease_until?: string | null
           name: string
@@ -525,6 +538,7 @@ export type Database = {
           request_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           completed_at?: string | null
           created_at?: string
@@ -566,16 +580,17 @@ export type Database = {
           enabled: boolean
           id: string
           provider: Database["public"]["Enums"]["integration_provider"]
-          settings_json: Json
+          settings_json: NonNullable<Json>
           user_id: string
           webhook_url: string | null
         }
+        ComputedFields: never
         Insert: {
           access_token_encrypted?: string | null
           enabled?: boolean
           id?: string
           provider: Database["public"]["Enums"]["integration_provider"]
-          settings_json?: Json
+          settings_json?: NonNullable<Json>
           user_id: string
           webhook_url?: string | null
         }
@@ -584,7 +599,7 @@ export type Database = {
           enabled?: boolean
           id?: string
           provider?: Database["public"]["Enums"]["integration_provider"]
-          settings_json?: Json
+          settings_json?: NonNullable<Json>
           user_id?: string
           webhook_url?: string | null
         }
@@ -607,6 +622,7 @@ export type Database = {
           owner_rating: number | null
           pass_reason: Database["public"]["Enums"]["pass_reason_type"] | null
         }
+        ComputedFields: never
         Insert: {
           connect_request_id: string
           created_at?: string
@@ -643,6 +659,7 @@ export type Database = {
           type: Database["public"]["Enums"]["notification_type"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -678,6 +695,7 @@ export type Database = {
           profile_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           content_hash: string
           embedding: string
@@ -715,6 +733,7 @@ export type Database = {
           skills: string[]
           verification_status: Database["public"]["Enums"]["verification_status"]
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           created_at?: string
@@ -765,6 +784,7 @@ export type Database = {
           tech_stack: string[]
           title: string
         }
+        ComputedFields: never
         Insert: {
           assignee_id?: string | null
           builder_signed_at?: string | null
@@ -834,6 +854,7 @@ export type Database = {
           project_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           content_hash: string
           embedding: string
@@ -871,6 +892,7 @@ export type Database = {
           project_id: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           event_type: Database["public"]["Enums"]["project_event_type"]
@@ -913,6 +935,7 @@ export type Database = {
           target_project: string
           terms: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -981,6 +1004,7 @@ export type Database = {
           url: string
           verified: boolean
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -1031,6 +1055,7 @@ export type Database = {
           title: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           category: Database["public"]["Enums"]["project_category"]
           created_at?: string
@@ -1076,6 +1101,7 @@ export type Database = {
           project_id: string
           similarity: number
         }
+        ComputedFields: never
         Insert: {
           builder_id: string
           created_at?: string
@@ -1126,6 +1152,7 @@ export type Database = {
           status: string
           workspace_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           draft_pitch: string
@@ -1189,6 +1216,7 @@ export type Database = {
           item_key: string
           run_id: string
         }
+        ComputedFields: never
         Insert: {
           completed_at?: string
           item_key: string
@@ -1221,6 +1249,7 @@ export type Database = {
           status: string
           workspace_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -1283,6 +1312,7 @@ export type Database = {
           request_id: string
           workspace_id: string
         }
+        ComputedFields: never
         Insert: {
           author_id: string
           created_at?: string
@@ -1330,6 +1360,7 @@ export type Database = {
           stage: string
           workspace_id: string
         }
+        ComputedFields: never
         Insert: {
           added_by: string
           builder_id: string
@@ -1372,6 +1403,7 @@ export type Database = {
           user_id: string
           workspace_id: string
         }
+        ComputedFields: never
         Insert: {
           role?: Database["public"]["Enums"]["workspace_role"]
           user_id: string
@@ -1404,6 +1436,7 @@ export type Database = {
           project_id: string
           workspace_id: string
         }
+        ComputedFields: never
         Insert: {
           project_id: string
           workspace_id: string
@@ -1448,6 +1481,7 @@ export type Database = {
           slug: string
           tier: Database["public"]["Enums"]["workspace_tier"]
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           domain?: string | null
@@ -1495,6 +1529,7 @@ export type Database = {
           user_id: string | null
           view_count: number | null
         }
+        ComputedFields: never
         Insert: {
           accepted_count?: never
           avg_ttfr_hours?: never
@@ -1544,7 +1579,7 @@ export type Database = {
       }
       acquire_ecosystem_job: { Args: { _name: string }; Returns: boolean }
       applicant_semantic_scores: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           applicant_id: string
           project_id: string
@@ -1556,7 +1591,7 @@ export type Database = {
         Returns: undefined
       }
       available_builders: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           id: string
         }[]
@@ -1615,7 +1650,7 @@ export type Database = {
           request_id: string
         }[]
       }
-      get_my_contact: { Args: never; Returns: string }
+      get_my_contact: { Args: Record<PropertyKey, never>; Returns: string }
       instant_apply: { Args: { _project_id: string }; Returns: string }
       invite_builder: {
         Args: { _builder_id: string; _project_id: string }
@@ -1638,7 +1673,7 @@ export type Database = {
         Returns: undefined
       }
       my_semantic_scores: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           project_id: string
           similarity: number
@@ -1659,7 +1694,7 @@ export type Database = {
         }[]
       }
       profiles_missing_embeddings: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           github_stats: Json
           id: string
@@ -1667,7 +1702,7 @@ export type Database = {
         }[]
       }
       projects_missing_embeddings: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           category: Database["public"]["Enums"]["project_category"]
           created_at: string
@@ -1732,7 +1767,10 @@ export type Database = {
         }[]
       }
       refresh_autonomous_matches: { Args: { _uid: string }; Returns: number }
-      refresh_reciprocal_alerts: { Args: never; Returns: number }
+      refresh_reciprocal_alerts: {
+        Args: Record<PropertyKey, never>
+        Returns: number
+      }
       refresh_reputation: { Args: { _uid: string }; Returns: undefined }
       respond_merger: {
         Args: { _decision: string; _proposal: string }
