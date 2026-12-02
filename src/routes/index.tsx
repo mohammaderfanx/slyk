@@ -89,7 +89,12 @@ function Explore() {
   );
   const sentSet = new Set(sent.data ?? []);
   const proofs = useQuery(proofsOptions);
-  const badgesFor = (id: string) => trustBadges((proofs.data ?? []).filter((x) => x.project_id === id));
+  const badgeMap = useMemo(() => {
+    const grouped = new Map<string, NonNullable<typeof proofs.data>>();
+    for (const x of proofs.data ?? []) grouped.set(x.project_id, [...(grouped.get(x.project_id) ?? []), x]);
+    return new Map([...grouped].map(([id, list]) => [id, trustBadges(list)]));
+  }, [proofs.data]);
+  const badgesFor = (id: string) => badgeMap.get(id) ?? [];
   const listKey = list.map((p) => p.id).join(",");
   useEffect(() => { trackImpressions(listKey ? listKey.split(",") : []); }, [listKey]);
 

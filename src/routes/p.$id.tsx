@@ -14,10 +14,12 @@ const projectQuery = (id: string) =>
   queryOptions({
     queryKey: ["project", id],
     queryFn: async () => {
-      const [{ data: p }, { data: proofs }] = await Promise.all([
+      const [{ data: p, error: pe }, { data: proofs, error: proofError }] = await Promise.all([
         supabase.from("projects").select("*").eq("id", id).maybeSingle(),
         supabase.from("project_proofs").select("*").eq("project_id", id).order("created_at"),
       ]);
+      if (pe) throw pe;
+      if (proofError) throw proofError;
       return p ? { project: p as Project, proofs: (proofs ?? []) as Proof[] } : null;
     },
   });

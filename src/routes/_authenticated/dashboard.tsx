@@ -72,10 +72,12 @@ function Dashboard() {
       if (!list.length) return [];
       const { data, error } = await supabase.from("connect_requests").select("*").in("project_id", list.map((p) => p.id)).order("created_at", { ascending: false });
       if (error) throw error;
-      const [{ data: profs }, { data: sims }] = await Promise.all([
+      const [{ data: profs, error: profileError }, { data: sims, error: scoreError }] = await Promise.all([
         supabase.from("profiles").select(PROFILE_COLS).in("id", [...new Set(data.map((r) => r.applicant_id))]),
         supabase.rpc("applicant_semantic_scores"),
       ]);
+      if (profileError) throw profileError;
+      if (scoreError) console.warn("AI match scores unavailable; using skill matches", scoreError.message);
       const simBy = new Map((sims ?? []).map((x) => [`${x.project_id}:${x.applicant_id}`, simToPct(x.similarity)]));
       const byId = new Map((profs ?? []).map((p) => [p.id, p as unknown as Applicant]));
       const projById = new Map(list.map((p) => [p.id, p]));
@@ -108,10 +110,10 @@ function Dashboard() {
           <TabsTrigger value="profile">Profile</TabsTrigger>
         </TabsList>
         <TabsContent value="inbox" className="mt-4">
-          <Inbox userId={user.id} loading={inbound.isLoading || projects.isLoading} reqs={inbound.data ?? []} hasProjects={!!projects.data?.length} />
+          {(projects.isError || inbound.isError) ? <QueryError onRetry={() => { void projects.refetch(); void inbound.refetch(); }} /> : <Inbox userId={user.id} loading={inbound.isLoading || projects.isLoading} reqs={inbound.data ?? []} hasProjects={!!projects.data?.length} />}
         </TabsContent>
         <TabsContent value="projects" className="mt-4">
-          {projects.isLoading ? <p className="text-muted-foreground">Loading…</p> : !projects.data?.length ? (
+          {projects.isLoading ? <p className="text-muted-foreground">Loading…</p> : projects.isError ? <QueryError onRetry={() => void projects.refetch()} /> : !projects.data?.length ? (
             <Empty text="You haven't posted a project yet." cta />
           ) : (
             <div className="space-y-4">{projects.data.map((p) => <ProjectPanel key={p.id} p={p} />)}</div>
@@ -122,6 +124,10 @@ function Dashboard() {
       </Tabs>
     </main>
   );
+}
+
+function QueryError({ onRetry }: { onRetry: () => void }) {
+  return <div role="alert" className="rounded-lg border border-destructive/40 p-6 text-center"><p className="text-sm">Couldn't load this section.</p><Button variant="outline" size="sm" className="mt-3" onClick={onRetry}>Try again</Button></div>;
 }
 
 function Empty({ text, cta }: { text: string; cta?: boolean }) {
@@ -156,7 +162,8 @@ function Inbox({ userId, loading, reqs, hasProjects }: { userId: string; loading
   const decide = useMutation({
     mutationFn: async ({ ids, status, reason }: { ids: string[]; status: "accepted" | "declined"; reason?: (typeof FEEDBACK)[number]["value"] }) => {
       const handshakes: Handshake[] = [];
-      for (const id of ids) {
+      let done = 0;
+      try { for (const id of ids) {
         if (status === "accepted") {
           const { data, error } = await supabase.rpc("accept_connect", { _request_id: id });
           if (error) throw error;
@@ -165,6 +172,9 @@ function Inbox({ userId, loading, reqs, hasProjects }: { userId: string; loading
           const { error } = reason ? await supabase.rpc("decline_with_feedback",{_request_id:id,_reason:reason}) : await supabase.from("connect_requests").update({ status }).eq("id", id);
           if (error) throw error;
         }
+        done++;
+      } } catch (e) {
+        throw new Error(`${done} of ${ids.length} saved. ${e instanceof Error ? e.message : "Update failed"}`);
       }
       return handshakes;
     },
@@ -176,7 +186,9 @@ function Inbox({ userId, loading, reqs, hasProjects }: { userId: string; loading
       setSelected(new Set());
       return { prev };
     },
-    onError: (e: Error, _v, ctx) => { if (ctx?.prev) qc.setQueryData(key, ctx.prev); toast.error(e.message); },
+    onError: (e: Error) => { toast.error(e.message); },
+    // Re-read server truth so items saved before a failure stay saved.
+    onSettled: () => { void qc.invalidateQueries({ queryKey: key }); void qc.invalidateQueries({ queryKey: ["handshake"] }); },
     onSuccess: (hs) => { for (const h of hs) qc.setQueryData(["handshake", h.request_id], h); },
   });
 
@@ -331,17 +343,16 @@ function ProjectPanel({ p }: { p: Project }) {
   const proofsKey = ["proofs"];
   const proofs = useQuery({
     queryKey: ["proofs-of", p.id],
-    queryFn: async () => (await supabase.from("project_proofs").select("*").eq("project_id", p.id).order("created_at")).data as Proof[],
+    queryFn: async () => { const { data, error } = await supabase.from("project_proofs").select("*").eq("project_id", p.id).order("created_at"); if (error) throw error; return data as Proof[]; },
   });
   const recs = useQuery({
     queryKey: ["recs", p.id],
     queryFn: async () => {
-      const [{data:builders,error},{data:samples,error:sampleError}]=await Promise.all([
+      const [{data:builders,error},demoIds]=await Promise.all([
         supabase.rpc("recommend_builders",{_project_id:p.id}),
-        supabase.from("profiles").select("id").eq("is_demo",true),
+        qc.ensureQueryData({queryKey:["demo-profile-ids"],staleTime:300_000,queryFn:async()=>{const{data,error}=await supabase.from("profiles").select("id").eq("is_demo",true);if(error)throw error;return new Set((data??[]).map(b=>b.id));}}),
       ]);
-      if(error)throw error;if(sampleError)throw sampleError;
-      const demoIds=new Set((samples??[]).map(b=>b.id));
+      if(error)throw error;
       return (builders??[]).filter(b=>!demoIds.has(b.id));
     },
   });
