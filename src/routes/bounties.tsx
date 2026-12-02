@@ -32,7 +32,7 @@ function Bounties() {
     const patch = action === "claim" ? { status: "assigned" as const, assignee_id: user.id } : action === "submit" ? { status: "submitted" as const, delivery_url: delivery } : owner ? { owner_signed_at: new Date().toISOString() } : { builder_signed_at: new Date().toISOString() };
     qc.setQueryData(networkOptions.queryKey, { ...data, bounties: data.bounties.map(b => b.id === current.id ? { ...b, ...patch } : b) });
     setBusy(true);
-    const { error } = await supabase.rpc("bounty_action", { _bounty: current.id, _action: action, _delivery: action === "submit" ? delivery : undefined });
+    const { error } = await supabase.rpc("bounty_action", action === "submit" ? { _bounty: current.id, _action: action, _delivery: delivery } : { _bounty: current.id, _action: action });
     setBusy(false);
     if (error) { qc.setQueryData(networkOptions.queryKey, previous); toast.error(error.message); } else { toast.success(action === "sign" ? "Sign-off recorded; payment remains separate" : action === "claim" ? "Trial assigned to you" : "Delivery submitted"); void qc.invalidateQueries(networkOptions); }
   }

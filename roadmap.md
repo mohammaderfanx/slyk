@@ -1,13 +1,13 @@
 # Slyk roadmap
 
 ## Phase 5
-- [ ] Workspace portfolios and role-scoped candidate notes
-- [ ] Bounty marketplace and delivery/sign-off workflow
-- [ ] Public builder passports and immutable evidence records
-- [ ] Founder-reviewed scout queue and reciprocal high-signal matches
-- [ ] Participant-scoped merger proposals and alignment
-- [ ] Three labelled sample portfolios, six unfunded sample bounties, four sample passports
-- [ ] Verify permissions, key workflows and mobile layouts
+- [x] Workspace portfolios and role-scoped candidate notes
+- [x] Bounty marketplace and delivery/sign-off workflow
+- [x] Public builder passports and immutable evidence records
+- [x] Founder-reviewed scout queue and reciprocal high-signal matches
+- [ ] Merger proposal screen (secure rules saved; screen not built yet)
+- [x] Three labelled sample portfolios, six unfunded sample bounties, four sample passports
+- [x] Verify permissions, key workflows and mobile layouts
 - [ ] Blocked: real escrow requires a supported payments account and verified payment events
 - [ ] Blocked: distributed realtime nodes/pooling are managed infrastructure, not app configuration
 
