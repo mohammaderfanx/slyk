@@ -16,7 +16,7 @@ const options=(userId:string)=>queryOptions({queryKey:["ecosystem-settings",user
 export const Route=createFileRoute("/_authenticated/dashboard_/integrations")({
  loader:({context})=>context.queryClient.ensureQueryData(options(context.user.id)),
  head:()=>({meta:[{title:"Ecosystem Integrations — Slyk"},{name:"description",content:"Manage Slyk application routing, weekly matches, and your Master Pitch."},{property:"og:title",content:"Ecosystem Integrations — Slyk"},{property:"og:description",content:"Your developer ecosystem, notification routes, and application preferences."},{property:"og:type",content:"website"},{name:"twitter:card",content:"summary"}]}),
- component:Integrations,
+errorComponent: ({ error }) => <p role="alert" className="p-8 text-center text-muted-foreground">Couldn't load this page: {error instanceof Error ? error.message : "Unknown error"}</p>, notFoundComponent: () => <p className="p-8 text-center text-muted-foreground">Not found.</p>, component:Integrations,
 });
 const PROVIDERS=[{id:"slack",name:"Slack",caption:"Workspace alerts"},{id:"linear",name:"Linear",caption:"Candidate issues"},{id:"notion",name:"Notion",caption:"Candidate database"},{id:"github",name:"GitHub",caption:"Deep work evidence"},{id:"discord",name:"Discord",caption:"Webhook delivery"},{id:"telegram",name:"Telegram",caption:"Bot alerts"}] as const;
 function Integrations(){

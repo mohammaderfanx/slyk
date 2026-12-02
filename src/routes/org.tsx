@@ -11,7 +11,7 @@ import { useAuth } from "@/hooks/use-auth";
 import { networkOptions } from "@/hooks/use-network";
 import { networkHead, workspaceSchema } from "@/lib/network";
 import { supabase } from "@/integrations/supabase/client";
-export const Route = createFileRoute("/org")({ head: () => networkHead("Portfolio Workspaces", "Manage multi-project talent pipelines in role-scoped Slyk workspaces."), loader: ({ context }) => context.queryClient.ensureQueryData(networkOptions), component: Organizations });
+export const Route = createFileRoute("/org")({ head: () => networkHead("Portfolio Workspaces", "Manage multi-project talent pipelines in role-scoped Slyk workspaces."), loader: ({ context }) => context.queryClient.ensureQueryData(networkOptions), errorComponent: ({ error }) => <p role="alert" className="p-8 text-center text-muted-foreground">Couldn't load this page: {error instanceof Error ? error.message : "Unknown error"}</p>, notFoundComponent: () => <p className="p-8 text-center text-muted-foreground">Not found.</p>, component: Organizations });
 function Organizations() {
   const { data } = useSuspenseQuery(networkOptions), { user } = useAuth(), qc = useQueryClient();
   const [open, setOpen] = useState(false), [name, setName] = useState(""), [slug, setSlug] = useState(""), [busy, setBusy] = useState(false);

@@ -14,7 +14,7 @@ import { networkOptions, useNetworkRealtime } from "@/hooks/use-network";
 import { networkHead, WORKSPACE_ROLES } from "@/lib/network";
 import { startScout } from "@/lib/network.functions";
 import { supabase } from "@/integrations/supabase/client";
-export const Route = createFileRoute("/org_/$slug")({ head: () => networkHead("Portfolio Command", "Shared project portfolios, recruiting pipelines and founder-reviewed talent scouting in Slyk."), loader: ({ context }) => context.queryClient.ensureQueryData(networkOptions), component: Portfolio });
+export const Route = createFileRoute("/org_/$slug")({ head: () => networkHead("Portfolio Command", "Shared project portfolios, recruiting pipelines and founder-reviewed talent scouting in Slyk."), loader: ({ context }) => context.queryClient.ensureQueryData(networkOptions), errorComponent: ({ error }) => <p role="alert" className="p-8 text-center text-muted-foreground">Couldn't load this page: {error instanceof Error ? error.message : "Unknown error"}</p>, notFoundComponent: () => <p className="p-8 text-center text-muted-foreground">Not found.</p>, component: Portfolio });
 function Portfolio() {
   const { slug } = Route.useParams(), { data: publicData } = useSuspenseQuery(networkOptions), { user } = useAuth(), qc = useQueryClient(), scout = useServerFn(startScout);
   const [tab, setTab] = useState("projects"), [project, setProject] = useState(""), [member, setMember] = useState(""), [role, setRole] = useState<(typeof WORKSPACE_ROLES)[number]>("recruiter"), [note, setNote] = useState(""), [request, setRequest] = useState(""), [busy, setBusy] = useState(false);

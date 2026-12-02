@@ -15,7 +15,7 @@ import { networkOptions, useNetworkRealtime } from "@/hooks/use-network";
 import { bountySignoffComplete, DURATIONS, filterBounties, networkHead, type Bounty } from "@/lib/network";
 import { supabase } from "@/integrations/supabase/client";
 
-export const Route = createFileRoute("/bounties")({ head: () => networkHead("Talent Bounties", "Discover paid trial work by stack, reward and duration. Review delivery and mutual sign-off without embedded chat."), loader: ({ context }) => context.queryClient.ensureQueryData(networkOptions), component: Bounties });
+export const Route = createFileRoute("/bounties")({ head: () => networkHead("Talent Bounties", "Discover paid trial work by stack, reward and duration. Review delivery and mutual sign-off without embedded chat."), loader: ({ context }) => context.queryClient.ensureQueryData(networkOptions), errorComponent: ({ error }) => <p role="alert" className="p-8 text-center text-muted-foreground">Couldn't load this page: {error instanceof Error ? error.message : "Unknown error"}</p>, notFoundComponent: () => <p className="p-8 text-center text-muted-foreground">Not found.</p>, component: Bounties });
 function Bounties() {
   const { data } = useSuspenseQuery(networkOptions), { user } = useAuth(), qc = useQueryClient();
   useNetworkRealtime();

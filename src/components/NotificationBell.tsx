@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { Link } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Bell } from "lucide-react";
+import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { supabase } from "@/integrations/supabase/client";
@@ -23,7 +24,7 @@ export function NotificationBell({ userId }: { userId: string }) {
 
   useEffect(() => {
     const ch = supabase
-      .channel(`notif-${userId}`)
+      .channel(`notif-${userId}-${crypto.randomUUID()}`)
       .on("postgres_changes", { event: "INSERT", schema: "public", table: "notifications", filter: `user_id=eq.${userId}` }, (payload) => {
         qc.setQueryData<N[]>(["notifications", userId], (old = []) => [payload.new as N, ...old]);
         const n = payload.new as N;
@@ -37,8 +38,10 @@ export function NotificationBell({ userId }: { userId: string }) {
   const unread = data.filter((n) => !n.read).length;
 
   async function markAll() {
+    const previous = data;
     qc.setQueryData<N[]>(key, data.map((n) => ({ ...n, read: true })));
-    await supabase.from("notifications").update({ read: true }).eq("user_id", userId).eq("read", false);
+    const { error } = await supabase.from("notifications").update({ read: true }).eq("user_id", userId).eq("read", false);
+    if (error) { qc.setQueryData<N[]>(key, previous); toast.error("Couldn't mark notifications read"); }
   }
 
   return (
