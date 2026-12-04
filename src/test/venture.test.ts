@@ -1,0 +1,9 @@
+import { describe, expect, it } from "vitest";
+import { canSubmitSprint, defaultTerms, equitySplit, parseVentureCommand, sprintSchema } from "@/lib/venture";
+describe("Venture integrity", () => {
+  it("allocates exactly 100% including the equity pool", () => { const s = equitySplit(defaultTerms, 10); expect(s.owner + s.builder + s.pool).toBe(100); expect(s.pool).toBe(10); });
+  it("models a 60/40 split with a 1-year cliff without executing funding", () => { expect(parseVentureCommand("simulate 60/40 split with 1yr cliff")).toEqual({ kind: "simulate", split: 60, cliff: 1 }); expect(parseVentureCommand("simulate 60/60 split")).toBeNull(); });
+  it("parses a $1k 7-day sprint as a draft", () => { expect(parseVentureCommand("fund $1k 7-day sprint for Alex Morgan")).toEqual({ kind: "sprint", amount: 1000, days: 7, builder: "Alex Morgan" }); });
+  it("does not allow unfunded or sample PR submission", () => { expect(canSubmitSprint({ builder_id: "a", status: "pending_funding", is_demo: false }, "a")).toBe(false); expect(canSubmitSprint({ builder_id: "a", status: "funded", is_demo: true }, "a")).toBe(false); expect(canSubmitSprint({ builder_id: "a", status: "funded", is_demo: false }, "a")).toBe(true); expect(canSubmitSprint({ builder_id: "a", status: "funded", is_demo: false }, "b")).toBe(false); });
+  it("keeps seven-day commitments valid and rejects negative funding", () => { const d = { projectId: "00000000-0000-4000-8000-000000000051", builderId: "00000000-0000-4000-8000-000000000041", goal: "Ship a tested ingestion pipeline", days: 7, amount: 1000, currency: "USD" }; expect(sprintSchema.parse(d).days).toBe(7); expect(sprintSchema.safeParse({ ...d, amount: -1 }).success).toBe(false); });
+});

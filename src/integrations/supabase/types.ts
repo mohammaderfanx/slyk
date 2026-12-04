@@ -574,6 +574,77 @@ export type Database = {
           },
         ]
       }
+      execution_sprints: {
+        Row: {
+          builder_id: string
+          ci_status: string
+          created_at: string
+          currency: string
+          duration_days: number
+          escrow_amount: number
+          funding_status: string
+          id: string
+          is_demo: boolean
+          milestone_pr_url: string | null
+          project_id: string
+          sprint_goal: string
+          status: Database["public"]["Enums"]["execution_sprint_status"]
+        }
+        ComputedFields: never
+        Insert: {
+          builder_id: string
+          ci_status?: string
+          created_at?: string
+          currency?: string
+          duration_days?: number
+          escrow_amount?: number
+          funding_status?: string
+          id?: string
+          is_demo?: boolean
+          milestone_pr_url?: string | null
+          project_id: string
+          sprint_goal: string
+          status?: Database["public"]["Enums"]["execution_sprint_status"]
+        }
+        Update: {
+          builder_id?: string
+          ci_status?: string
+          created_at?: string
+          currency?: string
+          duration_days?: number
+          escrow_amount?: number
+          funding_status?: string
+          id?: string
+          is_demo?: boolean
+          milestone_pr_url?: string | null
+          project_id?: string
+          sprint_goal?: string
+          status?: Database["public"]["Enums"]["execution_sprint_status"]
+        }
+        Relationships: [
+          {
+            foreignKeyName: "execution_sprints_builder_id_fkey"
+            columns: ["builder_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "execution_sprints_project_id_fkey"
+            columns: ["project_id"]
+            isOneToOne: false
+            referencedRelation: "match_analytics"
+            referencedColumns: ["project_id"]
+          },
+          {
+            foreignKeyName: "execution_sprints_project_id_fkey"
+            columns: ["project_id"]
+            isOneToOne: false
+            referencedRelation: "projects"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       integration_settings: {
         Row: {
           access_token_encrypted: string | null
@@ -609,6 +680,92 @@ export type Database = {
             columns: ["user_id"]
             isOneToOne: false
             referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      investor_deal_rooms: {
+        Row: {
+          access_level: Database["public"]["Enums"]["deal_access_level"]
+          created_at: string
+          diligence_score: number | null
+          id: string
+          investor_workspace_id: string | null
+          is_demo: boolean
+          live_telemetry_enabled: boolean
+          project_id: string
+          request_status: string
+        }
+        ComputedFields: never
+        Insert: {
+          access_level?: Database["public"]["Enums"]["deal_access_level"]
+          created_at?: string
+          diligence_score?: number | null
+          id?: string
+          investor_workspace_id?: string | null
+          is_demo?: boolean
+          live_telemetry_enabled?: boolean
+          project_id: string
+          request_status?: string
+        }
+        Update: {
+          access_level?: Database["public"]["Enums"]["deal_access_level"]
+          created_at?: string
+          diligence_score?: number | null
+          id?: string
+          investor_workspace_id?: string | null
+          is_demo?: boolean
+          live_telemetry_enabled?: boolean
+          project_id?: string
+          request_status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "investor_deal_rooms_investor_workspace_id_fkey"
+            columns: ["investor_workspace_id"]
+            isOneToOne: false
+            referencedRelation: "workspaces"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "investor_deal_rooms_project_id_fkey"
+            columns: ["project_id"]
+            isOneToOne: false
+            referencedRelation: "match_analytics"
+            referencedColumns: ["project_id"]
+          },
+          {
+            foreignKeyName: "investor_deal_rooms_project_id_fkey"
+            columns: ["project_id"]
+            isOneToOne: false
+            referencedRelation: "projects"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      investor_workspace_verifications: {
+        Row: {
+          verified_at: string
+          verifier_reference: string
+          workspace_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          verified_at?: string
+          verifier_reference: string
+          workspace_id: string
+        }
+        Update: {
+          verified_at?: string
+          verifier_reference?: string
+          workspace_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "investor_workspace_verifications_workspace_id_fkey"
+            columns: ["workspace_id"]
+            isOneToOne: true
+            referencedRelation: "workspaces"
             referencedColumns: ["id"]
           },
         ]
@@ -1303,6 +1460,181 @@ export type Database = {
           },
         ]
       }
+      venture_capital_listings: {
+        Row: {
+          commit_streak: number | null
+          currency: string
+          evidence_label: string
+          execution_velocity: number | null
+          is_demo: boolean
+          mrr_growth: number | null
+          open_roles: number
+          project_id: string
+          raising_stage: string
+          target_amount: number
+        }
+        ComputedFields: never
+        Insert: {
+          commit_streak?: number | null
+          currency?: string
+          evidence_label?: string
+          execution_velocity?: number | null
+          is_demo?: boolean
+          mrr_growth?: number | null
+          open_roles?: number
+          project_id: string
+          raising_stage?: string
+          target_amount?: number
+        }
+        Update: {
+          commit_streak?: number | null
+          currency?: string
+          evidence_label?: string
+          execution_velocity?: number | null
+          is_demo?: boolean
+          mrr_growth?: number | null
+          open_roles?: number
+          project_id?: string
+          raising_stage?: string
+          target_amount?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "venture_capital_listings_project_id_fkey"
+            columns: ["project_id"]
+            isOneToOne: true
+            referencedRelation: "match_analytics"
+            referencedColumns: ["project_id"]
+          },
+          {
+            foreignKeyName: "venture_capital_listings_project_id_fkey"
+            columns: ["project_id"]
+            isOneToOne: true
+            referencedRelation: "projects"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      venture_events: {
+        Row: {
+          actor_id: string | null
+          created_at: string
+          event_hash: string
+          event_type: string
+          id: number
+          is_demo: boolean
+          payload: NonNullable<Json>
+          previous_hash: string
+          project_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          actor_id?: string | null
+          created_at?: string
+          event_hash: string
+          event_type: string
+          id?: never
+          is_demo?: boolean
+          payload: NonNullable<Json>
+          previous_hash: string
+          project_id: string
+        }
+        Update: {
+          actor_id?: string | null
+          created_at?: string
+          event_hash?: string
+          event_type?: string
+          id?: never
+          is_demo?: boolean
+          payload?: NonNullable<Json>
+          previous_hash?: string
+          project_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "venture_events_project_id_fkey"
+            columns: ["project_id"]
+            isOneToOne: false
+            referencedRelation: "match_analytics"
+            referencedColumns: ["project_id"]
+          },
+          {
+            foreignKeyName: "venture_events_project_id_fkey"
+            columns: ["project_id"]
+            isOneToOne: false
+            referencedRelation: "projects"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      venture_formations: {
+        Row: {
+          builder_signed_at: string | null
+          dynamic_equity_pool_pct: number
+          id: string
+          is_demo: boolean
+          legal_wrapper_status: Database["public"]["Enums"]["legal_wrapper_status"]
+          owner_signed_at: string | null
+          partner_id: string | null
+          project_id: string
+          term_sheet_hash: string | null
+          terms: NonNullable<Json>
+          total_authorized_shares: number
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          builder_signed_at?: string | null
+          dynamic_equity_pool_pct?: number
+          id?: string
+          is_demo?: boolean
+          legal_wrapper_status?: Database["public"]["Enums"]["legal_wrapper_status"]
+          owner_signed_at?: string | null
+          partner_id?: string | null
+          project_id: string
+          term_sheet_hash?: string | null
+          terms?: NonNullable<Json>
+          total_authorized_shares?: number
+          updated_at?: string
+        }
+        Update: {
+          builder_signed_at?: string | null
+          dynamic_equity_pool_pct?: number
+          id?: string
+          is_demo?: boolean
+          legal_wrapper_status?: Database["public"]["Enums"]["legal_wrapper_status"]
+          owner_signed_at?: string | null
+          partner_id?: string | null
+          project_id?: string
+          term_sheet_hash?: string | null
+          terms?: NonNullable<Json>
+          total_authorized_shares?: number
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "venture_formations_partner_id_fkey"
+            columns: ["partner_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "venture_formations_project_id_fkey"
+            columns: ["project_id"]
+            isOneToOne: true
+            referencedRelation: "match_analytics"
+            referencedColumns: ["project_id"]
+          },
+          {
+            foreignKeyName: "venture_formations_project_id_fkey"
+            columns: ["project_id"]
+            isOneToOne: true
+            referencedRelation: "projects"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       workspace_candidate_notes: {
         Row: {
           author_id: string
@@ -1578,6 +1910,15 @@ export type Database = {
         }[]
       }
       acquire_ecosystem_job: { Args: { _name: string }; Returns: boolean }
+      append_venture_event: {
+        Args: {
+          _demo?: boolean
+          _payload: Json
+          _project: string
+          _type: string
+        }
+        Returns: undefined
+      }
       applicant_semantic_scores: {
         Args: Record<PropertyKey, never>
         Returns: {
@@ -1610,6 +1951,17 @@ export type Database = {
           _payout: Database["public"]["Enums"]["bounty_payout"]
           _project: string
           _title: string
+        }
+        Returns: string
+      }
+      create_execution_sprint: {
+        Args: {
+          _amount: number
+          _builder: string
+          _currency: string
+          _days: number
+          _goal: string
+          _project: string
         }
         Returns: string
       }
@@ -1772,8 +2124,16 @@ export type Database = {
         Returns: number
       }
       refresh_reputation: { Args: { _uid: string }; Returns: undefined }
+      request_deal_access: {
+        Args: { _project: string; _workspace: string }
+        Returns: string
+      }
       respond_merger: {
         Args: { _decision: string; _proposal: string }
+        Returns: undefined
+      }
+      review_deal_access: {
+        Args: { _decision: string; _room: string }
         Returns: undefined
       }
       review_scout_candidate: {
@@ -1789,8 +2149,23 @@ export type Database = {
         Args: { _note: string; _request: string; _workspace: string }
         Returns: undefined
       }
+      save_venture_terms: {
+        Args: {
+          _legal: Database["public"]["Enums"]["legal_wrapper_status"]
+          _partner: string
+          _pool: number
+          _project: string
+          _shares: number
+          _terms: Json
+        }
+        Returns: string
+      }
       save_workspace_candidate: {
         Args: { _builder: string; _stage: string; _workspace: string }
+        Returns: undefined
+      }
+      sign_venture_terms: {
+        Args: { _hash: string; _project: string }
         Returns: undefined
       }
       store_integration_secret: {
@@ -1802,6 +2177,10 @@ export type Database = {
         }
         Returns: undefined
       }
+      submit_sprint_pr: {
+        Args: { _sprint: string; _url: string }
+        Returns: undefined
+      }
       track_project_events: {
         Args: {
           _project_ids: string[]
@@ -1809,6 +2188,7 @@ export type Database = {
         }
         Returns: undefined
       }
+      venture_access: { Args: { _project: string }; Returns: boolean }
       weekly_builder_matches: {
         Args: { _uid: string }
         Returns: {
@@ -1833,7 +2213,14 @@ export type Database = {
         | "Top_1_Percent_Committer"
         | "Successful_Exit"
         | "AI_Ship_Streak"
+      deal_access_level: "public_teardown" | "nda_verified" | "lead_investor"
       entity_type: "Solo Founder" | "Early Team" | "Company"
+      execution_sprint_status:
+        | "pending_funding"
+        | "funded"
+        | "in_progress"
+        | "pr_submitted"
+        | "verified_released"
       incentive_type: "Equity" | "Paid" | "Equity + Paid" | "Open Source"
       integration_provider:
         | "slack"
@@ -1842,6 +2229,11 @@ export type Database = {
         | "github"
         | "discord"
         | "telegram"
+      legal_wrapper_status:
+        | "unincorporated"
+        | "delaware_c_corp"
+        | "ug_gmbh"
+        | "dao_llc"
       location_type: "Remote-Only" | "Hybrid" | "On-Site"
       notification_type:
         | "new_connect_request"
@@ -2001,7 +2393,15 @@ export const Constants = {
         "Successful_Exit",
         "AI_Ship_Streak",
       ],
+      deal_access_level: ["public_teardown", "nda_verified", "lead_investor"],
       entity_type: ["Solo Founder", "Early Team", "Company"],
+      execution_sprint_status: [
+        "pending_funding",
+        "funded",
+        "in_progress",
+        "pr_submitted",
+        "verified_released",
+      ],
       incentive_type: ["Equity", "Paid", "Equity + Paid", "Open Source"],
       integration_provider: [
         "slack",
@@ -2010,6 +2410,12 @@ export const Constants = {
         "github",
         "discord",
         "telegram",
+      ],
+      legal_wrapper_status: [
+        "unincorporated",
+        "delaware_c_corp",
+        "ug_gmbh",
+        "dao_llc",
       ],
       location_type: ["Remote-Only", "Hybrid", "On-Site"],
       notification_type: [

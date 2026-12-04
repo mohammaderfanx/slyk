@@ -21,3 +21,5 @@
 - Workspace access, bounty transitions, scout queueing and merger decisions are enforced by security-definer RPCs; workspace roles live only in `workspace_members`. Why: enterprise permissions cannot depend on browser state.
 - Verifiable credentials are issued only by service-role RPCs from stored verified events and are immutable by trigger. Why: hashes must remain deterministic audit evidence.
 - Scout runs are founder-triggered, leased, capped per run, and paused durably on failure; drafts require review and outreach stays off-platform. Why: bounded AI cost and no automated unsolicited contact.
+- Venture mutations use participant-scoped database RPCs and append-only SHA-256 event snapshots; sample records cannot enter real settlement flows. Why: browser state must not authorize equity, access or financial claims.
+- Sprint commitments begin unfunded, with verification and release reserved for trusted provider events. Why: a founder click is not proof of funds, CI success or payment.

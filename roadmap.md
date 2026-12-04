@@ -44,3 +44,13 @@
 - [ ] Blocked: weekly Resend delivery needs a verified sender email, not only the display name "Slyk"; domain lookup unavailable with send-only key
 - [ ] Blocked: GitHub/Slack per-user account setup skipped; Linear/Notion OAuth clients and Telegram bot credentials absent
 - [ ] Blocked: external Discord delivery needs a real destination; successful invite/Instant Apply and accepted-handshake checks need a real verified builder and pending pitch
+
+## Phase 6
+- [ ] Venture schema, participant permissions and append-only hashed audit ledger
+- [ ] War rooms: equity simulator, signed terms snapshot, legal draft exports and sprint tracking
+- [ ] Capital terminal, scoped deal-room requests and evidence-based diligence exports
+- [ ] Command palette venture actions and labelled sample expansion
+- [ ] Verify signed-in save/read flows, security rules and desktop/mobile views
+- [ ] Blocked: real funding/release requires payment onboarding and verified settlement events
+- [ ] Blocked: production GitHub App/CI and revenue oracles require provider setup
+- [ ] Blocked: read replicas/global Redis and guaranteed worldwide latency require infrastructure outside this app
