@@ -33,6 +33,7 @@ export function SiteHeader() {
           <Button asChild variant="ghost" size="sm" className="hidden sm:inline-flex"><Link to="/builders">Builders</Link></Button>
           <Button asChild variant="ghost" size="sm" className="hidden md:inline-flex"><Link to="/bounties">Bounties</Link></Button>
           <Button asChild variant="ghost" size="sm" className="hidden md:inline-flex"><Link to="/org">Portfolios</Link></Button>
+          <Button asChild variant="ghost" size="sm" className="hidden lg:inline-flex"><Link to="/capital">Capital</Link></Button>
           {user && <Button asChild variant="ghost" size="sm"><Link to="/dashboard">Dashboard</Link></Button>}
           {user && <NotificationBell userId={user.id} />}
           <Button asChild size="sm">

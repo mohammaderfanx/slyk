@@ -8,11 +8,13 @@ import { CommandDialog, CommandEmpty, CommandGroup, CommandInput, CommandItem, C
 import { projectsOptions } from "@/hooks/use-slyk-data";
 import { useAuth } from "@/hooks/use-auth";
 import { supabase } from "@/integrations/supabase/client";
+import { parseVentureCommand } from "@/lib/venture";
 
 const HC_KEY = "slyk-high-contrast";
 
 export function CommandPalette() {
   const [open, setOpen] = useState(false);
+  const [text, setText] = useState("");
   const navigate = useNavigate();
   const { user } = useAuth();
   const { data = [] } = useQuery(projectsOptions);
@@ -55,10 +57,12 @@ export function CommandPalette() {
         <Search /> Search <kbd className="rounded border px-1 font-mono text-[10px]">⌘K</kbd>
       </Button>
       <CommandDialog open={open} onOpenChange={setOpen}>
-        <CommandInput placeholder="Find projects, builders, stack, or run an action…" />
+        <CommandInput value={text} onValueChange={setText} placeholder="Find projects or type: simulate 60/40 split with 1yr cliff" />
         <CommandList>
           <CommandEmpty>No results.</CommandEmpty>
+          {(() => { const c = parseVentureCommand(text); if (!c) return null; const pid = window.location.pathname.match(/^\/venture\/([^/]+)/)?.[1] ?? data.find(p => p.is_demo)?.id; if (!pid) return null; const search = c.kind === "simulate" ? { split: c.split, cliff: c.cliff } : c.kind === "sprint" ? { action: "sprint" as const, amount: c.amount, days: c.days, builder: c.builder } : { action: "memo" as const }; return <CommandGroup heading="Venture command"><CommandItem value={text} onSelect={() => go(() => navigate({ to: "/venture/$projectId/war-room", params: { projectId: pid }, search }))}>{c.kind === "simulate" ? `Simulate ${c.split}/${100 - c.split} split, ${c.cliff}-year cliff` : c.kind === "sprint" ? `Draft ${c.days}-day sprint commitment (${c.amount} USD) — no funds moved` : "Open diligence memo"}</CommandItem></CommandGroup>; })()}
           <CommandGroup heading="Actions">
+            <CommandItem onSelect={() => go(() => navigate({ to: "/capital" }))}><LayoutDashboard /> Capital terminal</CommandItem>
             <CommandItem onSelect={() => go(() => navigate({ to: "/dashboard", search: { tab: "inbox" } }))}><Inbox /> Jump to my pending pitches</CommandItem>
             <CommandItem onSelect={() => go(() => navigate({ to: "/dashboard" }))}><LayoutDashboard /> Dashboard</CommandItem>
             <CommandItem onSelect={() => go(() => navigate({ to: "/analytics" }))}><LayoutDashboard /> Analytics</CommandItem>

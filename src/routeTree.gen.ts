@@ -14,9 +14,11 @@ import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as BountiesRouteImport } from './routes/bounties'
 import { Route as BuildersRouteImport } from './routes/builders'
+import { Route as CapitalRouteImport } from './routes/capital'
 import { Route as OrgRouteImport } from './routes/org'
 import { Route as AuthenticatedAnalyticsRouteImport } from './routes/_authenticated/analytics'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
+import { Route as ApiVentureDiligenceRouteImport } from './routes/api/venture-diligence'
 import { Route as OrgSlugRouteImport } from './routes/org_.$slug'
 import { Route as PIdRouteImport } from './routes/p.$id'
 import { Route as UUsernameRouteImport } from './routes/u.$username'
@@ -50,6 +52,11 @@ const BuildersRoute = BuildersRouteImport.update({
   path: '/builders',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CapitalRoute = CapitalRouteImport.update({
+  id: '/capital',
+  path: '/capital',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const OrgRoute = OrgRouteImport.update({
   id: '/org',
   path: '/org',
@@ -64,6 +71,11 @@ const AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
   id: '/dashboard',
   path: '/dashboard',
   getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const ApiVentureDiligenceRoute = ApiVentureDiligenceRouteImport.update({
+  id: '/api/venture-diligence',
+  path: '/api/venture-diligence',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const OrgSlugRoute = OrgSlugRouteImport.update({
   id: '/org_/$slug',
@@ -113,9 +125,11 @@ export interface FileRoutesByFullPath {
   '/auth': typeof AuthRoute
   '/bounties': typeof BountiesRoute
   '/builders': typeof BuildersRoute
+  '/capital': typeof CapitalRoute
   '/org': typeof OrgRoute
   '/analytics': typeof AuthenticatedAnalyticsRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
+  '/api/venture-diligence': typeof ApiVentureDiligenceRoute
   '/org/$slug': typeof OrgSlugRoute
   '/p/$id': typeof PIdRoute
   '/u/$username': typeof UUsernameRoute
@@ -130,9 +144,11 @@ export interface FileRoutesByTo {
   '/auth': typeof AuthRoute
   '/bounties': typeof BountiesRoute
   '/builders': typeof BuildersRoute
+  '/capital': typeof CapitalRoute
   '/org': typeof OrgRoute
   '/analytics': typeof AuthenticatedAnalyticsRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
+  '/api/venture-diligence': typeof ApiVentureDiligenceRoute
   '/org/$slug': typeof OrgSlugRoute
   '/p/$id': typeof PIdRoute
   '/u/$username': typeof UUsernameRoute
@@ -149,9 +165,11 @@ export interface FileRoutesById {
   '/auth': typeof AuthRoute
   '/bounties': typeof BountiesRoute
   '/builders': typeof BuildersRoute
+  '/capital': typeof CapitalRoute
   '/org': typeof OrgRoute
   '/_authenticated/analytics': typeof AuthenticatedAnalyticsRoute
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
+  '/api/venture-diligence': typeof ApiVentureDiligenceRoute
   '/org_/$slug': typeof OrgSlugRoute
   '/p/$id': typeof PIdRoute
   '/u/$username': typeof UUsernameRoute
@@ -168,9 +186,11 @@ export interface FileRouteTypes {
     | '/auth'
     | '/bounties'
     | '/builders'
+    | '/capital'
     | '/org'
     | '/analytics'
     | '/dashboard'
+    | '/api/venture-diligence'
     | '/org/$slug'
     | '/p/$id'
     | '/u/$username'
@@ -185,9 +205,11 @@ export interface FileRouteTypes {
     | '/auth'
     | '/bounties'
     | '/builders'
+    | '/capital'
     | '/org'
     | '/analytics'
     | '/dashboard'
+    | '/api/venture-diligence'
     | '/org/$slug'
     | '/p/$id'
     | '/u/$username'
@@ -203,9 +225,11 @@ export interface FileRouteTypes {
     | '/auth'
     | '/bounties'
     | '/builders'
+    | '/capital'
     | '/org'
     | '/_authenticated/analytics'
     | '/_authenticated/dashboard'
+    | '/api/venture-diligence'
     | '/org_/$slug'
     | '/p/$id'
     | '/u/$username'
@@ -222,7 +246,9 @@ export interface RootRouteChildren {
   AuthRoute: typeof AuthRoute
   BountiesRoute: typeof BountiesRoute
   BuildersRoute: typeof BuildersRoute
+  CapitalRoute: typeof CapitalRoute
   OrgRoute: typeof OrgRoute
+  ApiVentureDiligenceRoute: typeof ApiVentureDiligenceRoute
   OrgSlugRoute: typeof OrgSlugRoute
   PIdRoute: typeof PIdRoute
   UUsernameRoute: typeof UUsernameRoute
@@ -268,6 +294,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BuildersRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/capital': {
+      id: '/capital'
+      path: '/capital'
+      fullPath: '/capital'
+      preLoaderRoute: typeof CapitalRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/org': {
       id: '/org'
       path: '/org'
@@ -288,6 +321,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/dashboard'
       preLoaderRoute: typeof AuthenticatedDashboardRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/api/venture-diligence': {
+      id: '/api/venture-diligence'
+      path: '/api/venture-diligence'
+      fullPath: '/api/venture-diligence'
+      preLoaderRoute: typeof ApiVentureDiligenceRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/org_/$slug': {
       id: '/org_/$slug'
@@ -372,7 +412,9 @@ const rootRouteChildren: RootRouteChildren = {
   AuthRoute: AuthRoute,
   BountiesRoute: BountiesRoute,
   BuildersRoute: BuildersRoute,
+  CapitalRoute: CapitalRoute,
   OrgRoute: OrgRoute,
+  ApiVentureDiligenceRoute: ApiVentureDiligenceRoute,
   OrgSlugRoute: OrgSlugRoute,
   PIdRoute: PIdRoute,
   UUsernameRoute: UUsernameRoute,

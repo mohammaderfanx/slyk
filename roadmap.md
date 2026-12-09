@@ -46,11 +46,11 @@
 - [ ] Blocked: external Discord delivery needs a real destination; successful invite/Instant Apply and accepted-handshake checks need a real verified builder and pending pitch
 
 ## Phase 6
-- [ ] Venture schema, participant permissions and append-only hashed audit ledger
-- [ ] War rooms: equity simulator, signed terms snapshot, legal draft exports and sprint tracking
-- [ ] Capital terminal, scoped deal-room requests and evidence-based diligence exports
-- [ ] Command palette venture actions and labelled sample expansion
-- [ ] Verify signed-in save/read flows, security rules and desktop/mobile views
+- [x] Venture schema, participant permissions and append-only hashed audit ledger
+- [x] War rooms: equity simulator, signed terms snapshot, legal draft exports and sprint tracking
+- [x] Capital terminal, scoped deal-room requests and evidence-based diligence exports
+- [x] Command palette venture actions and labelled sample expansion
+- [ ] Verify signed-in save/read flows and AI memo with a real accepted builder (needs a real accepted pitch)
 - [ ] Blocked: real funding/release requires payment onboarding and verified settlement events
 - [ ] Blocked: production GitHub App/CI and revenue oracles require provider setup
 - [ ] Blocked: read replicas/global Redis and guaranteed worldwide latency require infrastructure outside this app
