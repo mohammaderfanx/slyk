@@ -23,3 +23,7 @@
 - Scout runs are founder-triggered, leased, capped per run, and paused durably on failure; drafts require review and outreach stays off-platform. Why: bounded AI cost and no automated unsolicited contact.
 - Venture mutations use participant-scoped database RPCs and append-only SHA-256 event snapshots; sample records cannot enter real settlement flows. Why: browser state must not authorize equity, access or financial claims.
 - Sprint commitments begin unfunded, with verification and release reserved for trusted provider events. Why: a founder click is not proof of funds, CI success or payment.
+- Apex agents consume venture events transactionally in Postgres with one immutable decision per agent/input; agent.* events never re-dispatch. Why: deterministic bounded execution without recursive jobs or external spending.
+- Apex tables have sample-only anonymous reads and participant-scoped authenticated reads; mutations use founder/partner RPCs. Why: financial guardrails and cross-venture agreements cannot be browser-authorized.
+- Agent spend limits are policy ceilings, not settlement authorization; all financial decisions stay awaiting human signoff until verified provider integrations exist. Why: LLM scores and sample CI cannot prove funded escrow.
+- Agent command chains execute in one database transaction with at most two real eligible invitations. Why: partial command failures must roll back all mutations.

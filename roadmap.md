@@ -54,3 +54,12 @@
 - [ ] Blocked: real funding/release requires payment onboarding and verified settlement events
 - [ ] Blocked: production GitHub App/CI and revenue oracles require provider setup
 - [ ] Blocked: read replicas/global Redis and guaranteed worldwide latency require infrastructure outside this app
+
+## Phase 7
+- [ ] Network topology and execution tape with labelled sample telemetry
+- [ ] Agent console with founder guardrails, circuit breakers and hashed decision history
+- [ ] Event-driven deterministic governance and mutual syndicate proposals
+- [ ] Command chain previews, sample liquidity pools and tests
+- [ ] Blocked: real CI/OIDC attestation requires the chosen GitHub repository and provider setup
+- [ ] Blocked: automated settlement, compute grants and legally executed equity require payment/provider onboarding
+- [ ] Blocked: conflict-free offline multi-device sync is not enabled; Cloud remains the authoritative store

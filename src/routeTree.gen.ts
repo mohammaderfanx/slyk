@@ -15,6 +15,7 @@ import { Route as AuthRouteImport } from './routes/auth'
 import { Route as BountiesRouteImport } from './routes/bounties'
 import { Route as BuildersRouteImport } from './routes/builders'
 import { Route as CapitalRouteImport } from './routes/capital'
+import { Route as NetworkRouteImport } from './routes/network'
 import { Route as OrgRouteImport } from './routes/org'
 import { Route as AuthenticatedAnalyticsRouteImport } from './routes/_authenticated/analytics'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
@@ -55,6 +56,11 @@ const BuildersRoute = BuildersRouteImport.update({
 const CapitalRoute = CapitalRouteImport.update({
   id: '/capital',
   path: '/capital',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NetworkRoute = NetworkRouteImport.update({
+  id: '/network',
+  path: '/network',
   getParentRoute: () => rootRouteImport,
 } as any)
 const OrgRoute = OrgRouteImport.update({
@@ -126,6 +132,7 @@ export interface FileRoutesByFullPath {
   '/bounties': typeof BountiesRoute
   '/builders': typeof BuildersRoute
   '/capital': typeof CapitalRoute
+  '/network': typeof NetworkRoute
   '/org': typeof OrgRoute
   '/analytics': typeof AuthenticatedAnalyticsRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
@@ -145,6 +152,7 @@ export interface FileRoutesByTo {
   '/bounties': typeof BountiesRoute
   '/builders': typeof BuildersRoute
   '/capital': typeof CapitalRoute
+  '/network': typeof NetworkRoute
   '/org': typeof OrgRoute
   '/analytics': typeof AuthenticatedAnalyticsRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
@@ -166,6 +174,7 @@ export interface FileRoutesById {
   '/bounties': typeof BountiesRoute
   '/builders': typeof BuildersRoute
   '/capital': typeof CapitalRoute
+  '/network': typeof NetworkRoute
   '/org': typeof OrgRoute
   '/_authenticated/analytics': typeof AuthenticatedAnalyticsRoute
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
@@ -187,6 +196,7 @@ export interface FileRouteTypes {
     | '/bounties'
     | '/builders'
     | '/capital'
+    | '/network'
     | '/org'
     | '/analytics'
     | '/dashboard'
@@ -206,6 +216,7 @@ export interface FileRouteTypes {
     | '/bounties'
     | '/builders'
     | '/capital'
+    | '/network'
     | '/org'
     | '/analytics'
     | '/dashboard'
@@ -226,6 +237,7 @@ export interface FileRouteTypes {
     | '/bounties'
     | '/builders'
     | '/capital'
+    | '/network'
     | '/org'
     | '/_authenticated/analytics'
     | '/_authenticated/dashboard'
@@ -247,6 +259,7 @@ export interface RootRouteChildren {
   BountiesRoute: typeof BountiesRoute
   BuildersRoute: typeof BuildersRoute
   CapitalRoute: typeof CapitalRoute
+  NetworkRoute: typeof NetworkRoute
   OrgRoute: typeof OrgRoute
   ApiVentureDiligenceRoute: typeof ApiVentureDiligenceRoute
   OrgSlugRoute: typeof OrgSlugRoute
@@ -299,6 +312,13 @@ declare module '@tanstack/react-router' {
       path: '/capital'
       fullPath: '/capital'
       preLoaderRoute: typeof CapitalRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/network': {
+      id: '/network'
+      path: '/network'
+      fullPath: '/network'
+      preLoaderRoute: typeof NetworkRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/org': {
@@ -413,6 +433,7 @@ const rootRouteChildren: RootRouteChildren = {
   BountiesRoute: BountiesRoute,
   BuildersRoute: BuildersRoute,
   CapitalRoute: CapitalRoute,
+  NetworkRoute: NetworkRoute,
   OrgRoute: OrgRoute,
   ApiVentureDiligenceRoute: ApiVentureDiligenceRoute,
   OrgSlugRoute: OrgSlugRoute,

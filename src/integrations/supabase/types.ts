@@ -14,6 +14,114 @@ export type Database = {
   }
   public: {
     Tables: {
+      agent_decisions: {
+        Row: {
+          agent_id: string
+          created_at: string
+          decision: string
+          id: string
+          input_event_id: number
+          input_hash: string
+          is_demo: boolean
+          output_hash: string
+          project_id: string
+          reason: string
+        }
+        ComputedFields: never
+        Insert: {
+          agent_id: string
+          created_at?: string
+          decision: string
+          id?: string
+          input_event_id: number
+          input_hash: string
+          is_demo?: boolean
+          output_hash: string
+          project_id: string
+          reason: string
+        }
+        Update: {
+          agent_id?: string
+          created_at?: string
+          decision?: string
+          id?: string
+          input_event_id?: number
+          input_hash?: string
+          is_demo?: boolean
+          output_hash?: string
+          project_id?: string
+          reason?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "agent_decisions_agent_id_fkey"
+            columns: ["agent_id"]
+            isOneToOne: false
+            referencedRelation: "autonomous_agents"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "agent_decisions_input_event_id_fkey"
+            columns: ["input_event_id"]
+            isOneToOne: false
+            referencedRelation: "venture_events"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "agent_decisions_project_id_fkey"
+            columns: ["project_id"]
+            isOneToOne: false
+            referencedRelation: "match_analytics"
+            referencedColumns: ["project_id"]
+          },
+          {
+            foreignKeyName: "agent_decisions_project_id_fkey"
+            columns: ["project_id"]
+            isOneToOne: false
+            referencedRelation: "projects"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      autonomous_agents: {
+        Row: {
+          agent_role: Database["public"]["Enums"]["apex_agent_role"]
+          id: string
+          is_demo: boolean
+          last_heartbeat: string | null
+          permissions_scope: NonNullable<Json>
+          status: Database["public"]["Enums"]["apex_agent_status"]
+          venture_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          agent_role: Database["public"]["Enums"]["apex_agent_role"]
+          id?: string
+          is_demo?: boolean
+          last_heartbeat?: string | null
+          permissions_scope?: NonNullable<Json>
+          status?: Database["public"]["Enums"]["apex_agent_status"]
+          venture_id: string
+        }
+        Update: {
+          agent_role?: Database["public"]["Enums"]["apex_agent_role"]
+          id?: string
+          is_demo?: boolean
+          last_heartbeat?: string | null
+          permissions_scope?: NonNullable<Json>
+          status?: Database["public"]["Enums"]["apex_agent_status"]
+          venture_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "autonomous_agents_venture_id_fkey"
+            columns: ["venture_id"]
+            isOneToOne: false
+            referencedRelation: "venture_formations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       autonomous_matches: {
         Row: {
           builder_id: string
@@ -220,6 +328,56 @@ export type Database = {
             columns: ["user_id"]
             isOneToOne: true
             referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      builder_retainers: {
+        Row: {
+          builder_id: string
+          created_at: string
+          hours_per_week: number
+          id: string
+          project_id: string
+          status: string
+        }
+        ComputedFields: never
+        Insert: {
+          builder_id: string
+          created_at?: string
+          hours_per_week: number
+          id?: string
+          project_id: string
+          status?: string
+        }
+        Update: {
+          builder_id?: string
+          created_at?: string
+          hours_per_week?: number
+          id?: string
+          project_id?: string
+          status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "builder_retainers_builder_id_fkey"
+            columns: ["builder_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "builder_retainers_project_id_fkey"
+            columns: ["project_id"]
+            isOneToOne: false
+            referencedRelation: "match_analytics"
+            referencedColumns: ["project_id"]
+          },
+          {
+            foreignKeyName: "builder_retainers_project_id_fkey"
+            columns: ["project_id"]
+            isOneToOne: false
+            referencedRelation: "projects"
             referencedColumns: ["id"]
           },
         ]
@@ -443,6 +601,64 @@ export type Database = {
             columns: ["user_id"]
             isOneToOne: false
             referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      cross_venture_syndicates: {
+        Row: {
+          automated_revshare_bps: number
+          collaboration_type: Database["public"]["Enums"]["apex_collaboration_type"]
+          created_at: string
+          id: string
+          is_demo: boolean
+          lead_signed_at: string | null
+          lead_venture_id: string
+          partner_signed_at: string | null
+          partner_venture_id: string
+          status: string
+          terms: string
+        }
+        ComputedFields: never
+        Insert: {
+          automated_revshare_bps?: number
+          collaboration_type: Database["public"]["Enums"]["apex_collaboration_type"]
+          created_at?: string
+          id?: string
+          is_demo?: boolean
+          lead_signed_at?: string | null
+          lead_venture_id: string
+          partner_signed_at?: string | null
+          partner_venture_id: string
+          status?: string
+          terms?: string
+        }
+        Update: {
+          automated_revshare_bps?: number
+          collaboration_type?: Database["public"]["Enums"]["apex_collaboration_type"]
+          created_at?: string
+          id?: string
+          is_demo?: boolean
+          lead_signed_at?: string | null
+          lead_venture_id?: string
+          partner_signed_at?: string | null
+          partner_venture_id?: string
+          status?: string
+          terms?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "cross_venture_syndicates_lead_venture_id_fkey"
+            columns: ["lead_venture_id"]
+            isOneToOne: false
+            referencedRelation: "venture_formations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "cross_venture_syndicates_partner_venture_id_fkey"
+            columns: ["partner_venture_id"]
+            isOneToOne: false
+            referencedRelation: "venture_formations"
             referencedColumns: ["id"]
           },
         ]
@@ -1635,6 +1851,62 @@ export type Database = {
           },
         ]
       }
+      venture_liquidity_pools: {
+        Row: {
+          compute_credits_usd: number
+          equity_buyback_reserve_pct: number
+          evidence_label: string
+          id: string
+          is_demo: boolean
+          project_id: string
+          sponsor_org_id: string | null
+          sprint_treasury_usd: number
+        }
+        ComputedFields: never
+        Insert: {
+          compute_credits_usd?: number
+          equity_buyback_reserve_pct?: number
+          evidence_label?: string
+          id?: string
+          is_demo?: boolean
+          project_id: string
+          sponsor_org_id?: string | null
+          sprint_treasury_usd?: number
+        }
+        Update: {
+          compute_credits_usd?: number
+          equity_buyback_reserve_pct?: number
+          evidence_label?: string
+          id?: string
+          is_demo?: boolean
+          project_id?: string
+          sponsor_org_id?: string | null
+          sprint_treasury_usd?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "venture_liquidity_pools_project_id_fkey"
+            columns: ["project_id"]
+            isOneToOne: false
+            referencedRelation: "match_analytics"
+            referencedColumns: ["project_id"]
+          },
+          {
+            foreignKeyName: "venture_liquidity_pools_project_id_fkey"
+            columns: ["project_id"]
+            isOneToOne: false
+            referencedRelation: "projects"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "venture_liquidity_pools_sponsor_org_id_fkey"
+            columns: ["sponsor_org_id"]
+            isOneToOne: false
+            referencedRelation: "workspaces"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       workspace_candidate_notes: {
         Row: {
           author_id: string
@@ -1942,6 +2214,15 @@ export type Database = {
         Returns: undefined
       }
       claim_scout_run: { Args: { _run: string }; Returns: string }
+      configure_apex_agent: {
+        Args: {
+          _limit: number
+          _project: string
+          _role: Database["public"]["Enums"]["apex_agent_role"]
+          _status: Database["public"]["Enums"]["apex_agent_status"]
+        }
+        Returns: string
+      }
       create_bounty: {
         Args: {
           _amount: number
@@ -1977,6 +2258,15 @@ export type Database = {
           _request_id: string
         }
         Returns: undefined
+      }
+      execute_apex_chain: {
+        Args: {
+          _builders: string[]
+          _limit: number
+          _project: string
+          _role: Database["public"]["Enums"]["apex_agent_role"]
+        }
+        Returns: string
       }
       finish_scout_item: {
         Args: {
@@ -2076,6 +2366,16 @@ export type Database = {
           isSetofReturn: true
         }
       }
+      propose_apex_syndicate: {
+        Args: {
+          _bps: number
+          _kind: Database["public"]["Enums"]["apex_collaboration_type"]
+          _lead: string
+          _partner: string
+          _terms: string
+        }
+        Returns: string
+      }
       propose_merger: {
         Args: {
           _risk: string
@@ -2127,6 +2427,14 @@ export type Database = {
       request_deal_access: {
         Args: { _project: string; _workspace: string }
         Returns: string
+      }
+      reserve_builder_bandwidth: {
+        Args: { _end?: boolean; _hours: number; _project: string }
+        Returns: undefined
+      }
+      respond_apex_syndicate: {
+        Args: { _accept: boolean; _id: string }
+        Returns: undefined
       }
       respond_merger: {
         Args: { _decision: string; _proposal: string }
@@ -2203,6 +2511,16 @@ export type Database = {
       }
     }
     Enums: {
+      apex_agent_role:
+        | "ci_pr_auditor"
+        | "equity_vesting_keeper"
+        | "talent_headhunter"
+        | "diligence_oracle"
+      apex_agent_status: "active" | "paused" | "awaiting_human_signoff"
+      apex_collaboration_type:
+        | "shared_engineer_split"
+        | "api_revenue_share"
+        | "full_stack_merger"
       bounty_payout: "Milestone" | "Completion" | "RevShare"
       bounty_status: "open" | "assigned" | "submitted" | "paid"
       commitment_type:
@@ -2381,6 +2699,18 @@ export type CompositeTypes<
 export const Constants = {
   public: {
     Enums: {
+      apex_agent_role: [
+        "ci_pr_auditor",
+        "equity_vesting_keeper",
+        "talent_headhunter",
+        "diligence_oracle",
+      ],
+      apex_agent_status: ["active", "paused", "awaiting_human_signoff"],
+      apex_collaboration_type: [
+        "shared_engineer_split",
+        "api_revenue_share",
+        "full_stack_merger",
+      ],
       bounty_payout: ["Milestone", "Completion", "RevShare"],
       bounty_status: ["open", "assigned", "submitted", "paid"],
       commitment_type: [
