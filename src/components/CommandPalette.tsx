@@ -9,6 +9,7 @@ import { projectsOptions } from "@/hooks/use-slyk-data";
 import { useAuth } from "@/hooks/use-auth";
 import { supabase } from "@/integrations/supabase/client";
 import { parseVentureCommand } from "@/lib/venture";
+import { parseApexCommand } from "@/lib/apex";
 
 const HC_KEY = "slyk-high-contrast";
 
@@ -60,8 +61,10 @@ export function CommandPalette() {
         <CommandInput value={text} onValueChange={setText} placeholder="Find projects or type: simulate 60/40 split with 1yr cliff" />
         <CommandList>
           <CommandEmpty>No results.</CommandEmpty>
+          {(() => { const c = parseApexCommand(text); if (!c) return null; return <CommandGroup heading="Apex command preview"><CommandItem value={text} onSelect={() => go(() => { const pid = window.location.pathname.match(/^\/venture\/([^/]+)/)?.[1] ?? data.find(p => p.user_id === user?.id && !p.is_demo)?.id ?? "00000000-0000-4000-8000-000000000051"; navigate({ to: "/venture/$projectId/agents", params: { projectId: pid }, search: { command: text } }); })}>Preview agent deployment{c.count ? ` + ${c.count} ${c.stack} builder invitations` : ""} · no funds moved</CommandItem></CommandGroup>; })()}
           {(() => { const c = parseVentureCommand(text); if (!c) return null; const pid = window.location.pathname.match(/^\/venture\/([^/]+)/)?.[1] ?? data.find(p => p.is_demo)?.id; if (!pid) return null; const search = c.kind === "simulate" ? { split: c.split, cliff: c.cliff } : c.kind === "sprint" ? { action: "sprint" as const, amount: c.amount, days: c.days, builder: c.builder } : { action: "memo" as const }; return <CommandGroup heading="Venture command"><CommandItem value={text} onSelect={() => go(() => navigate({ to: "/venture/$projectId/war-room", params: { projectId: pid }, search }))}>{c.kind === "simulate" ? `Simulate ${c.split}/${100 - c.split} split, ${c.cliff}-year cliff` : c.kind === "sprint" ? `Draft ${c.days}-day sprint commitment (${c.amount} USD) — no funds moved` : "Open diligence memo"}</CommandItem></CommandGroup>; })()}
           <CommandGroup heading="Actions">
+            <CommandItem onSelect={() => go(() => navigate({ to: "/network" }))}><Users /> Autonomous network matrix</CommandItem>
             <CommandItem onSelect={() => go(() => navigate({ to: "/capital" }))}><LayoutDashboard /> Capital terminal</CommandItem>
             <CommandItem onSelect={() => go(() => navigate({ to: "/dashboard", search: { tab: "inbox" } }))}><Inbox /> Jump to my pending pitches</CommandItem>
             <CommandItem onSelect={() => go(() => navigate({ to: "/dashboard" }))}><LayoutDashboard /> Dashboard</CommandItem>

@@ -6,11 +6,13 @@ export function apexPublicClient() {
   return createClient<Database>(url, key, { auth: { persistSession: false, autoRefreshToken: false }, global: { fetch: (input, init) => { const h = new Headers(init?.headers); if (key.startsWith("sb_") && h.get("Authorization") === `Bearer ${key}`) h.delete("Authorization"); h.set("apikey", key); return fetch(input, { ...init, headers: h }); } } });
 }
 export async function readApex(db: SupabaseClient<Database>, projectId?: string) {
-  const [projects, formations, agents, pools, syndicates, events, decisions, sprints] = await Promise.all([
+  const [projects, formations, agents, pools] = await Promise.all([
     db.from("projects").select("id,title,tagline,tech_stack,is_demo,user_id").order("id").limit(60),
     db.from("venture_formations").select("id,project_id,is_demo,total_authorized_shares,dynamic_equity_pool_pct").limit(60),
     db.from("autonomous_agents").select("*").order("id").limit(100),
     db.from("venture_liquidity_pools").select("*,workspaces(name)").limit(60),
+  ]);
+  const [syndicates, events, decisions, sprints] = await Promise.all([
     db.from("cross_venture_syndicates").select("*").order("created_at", { ascending: false }).limit(60),
     projectId ? db.from("venture_events").select("*").eq("project_id", projectId).order("id", { ascending: false }).limit(40) : db.from("venture_events").select("*").order("id", { ascending: false }).limit(60),
     projectId ? db.from("agent_decisions").select("*").eq("project_id", projectId).order("created_at", { ascending: false }).limit(40) : db.from("agent_decisions").select("*").order("created_at", { ascending: false }).limit(60),

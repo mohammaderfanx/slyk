@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, useHydrated } from "@tanstack/react-router";
 import { useMemo } from "react";
 import { useQuery, useSuspenseQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
@@ -12,13 +12,14 @@ import { useAuth } from "@/hooks/use-auth";
 import { getMyApex } from "@/lib/apex.functions";
 import { networkHead } from "@/lib/network";
 export const Route=createFileRoute("/network")({
- validateSearch:(s:Record<string,unknown>)=>({view:typeof s["view"]==="string"?s["view"]:undefined,q:typeof s["q"]==="string"?s["q"]:undefined,sort:typeof s["sort"]==="string"?s["sort"]:undefined}),
+ validateSearch:(s:Record<string,unknown>)=>({...typeof s["view"]==="string"?{view:s["view"]}:{},...typeof s["q"]==="string"?{q:s["q"]}:{},...typeof s["sort"]==="string"?{sort:s["sort"]}:{}}),
  loader:({context})=>context.queryClient.ensureQueryData(apexOptions()),
  head:()=>networkHead("Autonomous Network","Explore Slyk venture topology, evidence-gated agents, syndicate agreements and sponsor liquidity simulations."),
  errorComponent:()=> <main className="p-8"><p role="alert">Could not load the network. Reload to try again.</p></main>,
  notFoundComponent:()=> <p className="p-8">Network not found.</p>, component:Network,
 });
 function Network(){
+ const hydrated=useHydrated();
  const {data:sample}=useSuspenseQuery(apexOptions()),{user}=useAuth(),fetchMine=useServerFn(getMyApex);
  const mine=useQuery({queryKey:["apex-private","network",user?.id],enabled:!!user,queryFn:()=>fetchMine({data:{}}),staleTime:30_000});
  const data=mine.data??sample,search=Route.useSearch(),navigate=Route.useNavigate();useApexRealtime();
@@ -27,7 +28,7 @@ function Network(){
  return <main className="mx-auto max-w-6xl px-4 py-8">
  <div className="grid gap-4 border-b pb-6 sm:grid-cols-[1fr_auto]"><div><p className="font-mono text-xs tracking-widest text-primary">SLYK / APEX NETWORK</p><h1 className="mt-3 text-3xl font-semibold tracking-tight">Autonomous network matrix</h1><p className="mt-3 max-w-2xl text-sm text-muted-foreground">A shared execution layer. Every action has a boundary. Every decision leaves evidence.</p></div><Badge variant="outline" className="self-start"><ShieldCheck className="mr-1 h-3 w-3"/>Evidence-gated · settlement off</Badge></div>
  <div className="grid grid-cols-2 gap-5 border-b py-5 md:grid-cols-4">{[["VENTURES",rows.length],["CONFIGURED AGENTS",data.agents.length],["SYNDICATES",data.syndicates.filter(s=>s.status==="active").length],["VERIFIED FUNDS HELD","Not connected"]].map(([k,v])=><div key={k}><p className="font-mono text-[10px] text-muted-foreground">{k}</p><strong className="mt-2 block font-mono text-xl">{v}</strong></div>)}</div>
- <div className="my-5 grid gap-3 sm:grid-cols-[1fr_auto]"><div className="flex gap-2"><Button variant={view==="graph"?"secondary":"ghost"} size="sm" onClick={()=>void navigate({search:prev=>({...prev,view:"graph"}),replace:true})}><GitBranch/>Graph topology</Button><Button variant={view==="tape"?"secondary":"ghost"} size="sm" onClick={()=>void navigate({search:prev=>({...prev,view:"tape"}),replace:true})}><Activity/>Execution tape</Button></div><Input aria-label="Filter network" placeholder="Filter ventures or stack…" value={search.q??""} onChange={e=>void navigate({search:prev=>({...prev,q:e.target.value||undefined}),replace:true})} className="sm:w-64"/></div>
+ <div className="my-5 grid gap-3 sm:grid-cols-[1fr_auto]"><div className="flex gap-2"><Button variant={view==="graph"?"secondary":"ghost"} size="sm" disabled={!hydrated} onClick={()=>void navigate({search:prev=>({...prev,view:"graph"}),replace:true})}><GitBranch/>Graph topology</Button><Button variant={view==="tape"?"secondary":"ghost"} size="sm" disabled={!hydrated} onClick={()=>void navigate({search:prev=>({...prev,view:"tape"}),replace:true})}><Activity/>Execution tape</Button></div><Input aria-label="Filter network" placeholder="Filter ventures or stack…" value={search.q??""} onChange={e=>void navigate({search:prev=>({...prev,q:e.target.value}),replace:true})} className="sm:w-64"/></div>
  {mine.error&&<p role="alert" className="mb-4 text-sm text-destructive">Your private network could not load. Showing public samples only.</p>}
  <p className="mb-4 font-mono text-[11px] text-muted-foreground">SAMPLE TELEMETRY IS SIMULATED · GRANTS ARE ILLUSTRATIVE · NO PAYMENTS OR EQUITY TRANSFERS</p>
  {view==="graph"?<section aria-label="Venture topology" className="relative overflow-hidden rounded-lg border bg-card">

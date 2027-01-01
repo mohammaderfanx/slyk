@@ -2497,6 +2497,7 @@ export type Database = {
         Returns: undefined
       }
       venture_access: { Args: { _project: string }; Returns: boolean }
+      verify_apex_ledger: { Args: { _project: string }; Returns: boolean }
       weekly_builder_matches: {
         Args: { _uid: string }
         Returns: {

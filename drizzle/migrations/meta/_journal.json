@@ -92,6 +92,13 @@
       "when": 1797202181100,
       "tag": "0012_apex_agreement_audit_and_commands",
       "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "7",
+      "when": 1798817829182,
+      "tag": "0013_apex_ledger_verification",
+      "breakpoints": true
     }
   ]
 }

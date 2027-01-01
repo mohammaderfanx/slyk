@@ -26,6 +26,7 @@ import { Route as UUsernameRouteImport } from './routes/u.$username'
 import { Route as AuthenticatedDashboardIntegrationsRouteImport } from './routes/_authenticated/dashboard_.integrations'
 import { Route as AuthenticatedProjectsNewRouteImport } from './routes/_authenticated/projects.new'
 import { Route as ApiPublicInngestRouteImport } from './routes/api/public/inngest'
+import { Route as VentureProjectIdAgentsRouteImport } from './routes/venture.$projectId.agents'
 import { Route as VentureProjectIdWarRoomRouteImport } from './routes/venture.$projectId.war-room'
 import { Route as ApiPublicBadgesIdRouteImport } from './routes/api/public/badges.$id'
 
@@ -115,6 +116,11 @@ const ApiPublicInngestRoute = ApiPublicInngestRouteImport.update({
   path: '/api/public/inngest',
   getParentRoute: () => rootRouteImport,
 } as any)
+const VentureProjectIdAgentsRoute = VentureProjectIdAgentsRouteImport.update({
+  id: '/venture/$projectId/agents',
+  path: '/venture/$projectId/agents',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const VentureProjectIdWarRoomRoute = VentureProjectIdWarRoomRouteImport.update({
   id: '/venture/$projectId/war-room',
   path: '/venture/$projectId/war-room',
@@ -143,6 +149,7 @@ export interface FileRoutesByFullPath {
   '/dashboard/integrations': typeof AuthenticatedDashboardIntegrationsRoute
   '/projects/new': typeof AuthenticatedProjectsNewRoute
   '/api/public/inngest': typeof ApiPublicInngestRoute
+  '/venture/$projectId/agents': typeof VentureProjectIdAgentsRoute
   '/venture/$projectId/war-room': typeof VentureProjectIdWarRoomRoute
   '/api/public/badges/$id': typeof ApiPublicBadgesIdRoute
 }
@@ -163,6 +170,7 @@ export interface FileRoutesByTo {
   '/dashboard/integrations': typeof AuthenticatedDashboardIntegrationsRoute
   '/projects/new': typeof AuthenticatedProjectsNewRoute
   '/api/public/inngest': typeof ApiPublicInngestRoute
+  '/venture/$projectId/agents': typeof VentureProjectIdAgentsRoute
   '/venture/$projectId/war-room': typeof VentureProjectIdWarRoomRoute
   '/api/public/badges/$id': typeof ApiPublicBadgesIdRoute
 }
@@ -185,6 +193,7 @@ export interface FileRoutesById {
   '/_authenticated/dashboard_/integrations': typeof AuthenticatedDashboardIntegrationsRoute
   '/_authenticated/projects/new': typeof AuthenticatedProjectsNewRoute
   '/api/public/inngest': typeof ApiPublicInngestRoute
+  '/venture/$projectId/agents': typeof VentureProjectIdAgentsRoute
   '/venture/$projectId/war-room': typeof VentureProjectIdWarRoomRoute
   '/api/public/badges/$id': typeof ApiPublicBadgesIdRoute
 }
@@ -207,6 +216,7 @@ export interface FileRouteTypes {
     | '/dashboard/integrations'
     | '/projects/new'
     | '/api/public/inngest'
+    | '/venture/$projectId/agents'
     | '/venture/$projectId/war-room'
     | '/api/public/badges/$id'
   fileRoutesByTo: FileRoutesByTo
@@ -227,6 +237,7 @@ export interface FileRouteTypes {
     | '/dashboard/integrations'
     | '/projects/new'
     | '/api/public/inngest'
+    | '/venture/$projectId/agents'
     | '/venture/$projectId/war-room'
     | '/api/public/badges/$id'
   id:
@@ -248,6 +259,7 @@ export interface FileRouteTypes {
     | '/_authenticated/dashboard_/integrations'
     | '/_authenticated/projects/new'
     | '/api/public/inngest'
+    | '/venture/$projectId/agents'
     | '/venture/$projectId/war-room'
     | '/api/public/badges/$id'
   fileRoutesById: FileRoutesById
@@ -266,6 +278,7 @@ export interface RootRouteChildren {
   PIdRoute: typeof PIdRoute
   UUsernameRoute: typeof UUsernameRoute
   ApiPublicInngestRoute: typeof ApiPublicInngestRoute
+  VentureProjectIdAgentsRoute: typeof VentureProjectIdAgentsRoute
   VentureProjectIdWarRoomRoute: typeof VentureProjectIdWarRoomRoute
   ApiPublicBadgesIdRoute: typeof ApiPublicBadgesIdRoute
 }
@@ -391,6 +404,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicInngestRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/venture/$projectId/agents': {
+      id: '/venture/$projectId/agents'
+      path: '/venture/$projectId/agents'
+      fullPath: '/venture/$projectId/agents'
+      preLoaderRoute: typeof VentureProjectIdAgentsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/venture/$projectId/war-room': {
       id: '/venture/$projectId/war-room'
       path: '/venture/$projectId/war-room'
@@ -440,6 +460,7 @@ const rootRouteChildren: RootRouteChildren = {
   PIdRoute: PIdRoute,
   UUsernameRoute: UUsernameRoute,
   ApiPublicInngestRoute: ApiPublicInngestRoute,
+  VentureProjectIdAgentsRoute: VentureProjectIdAgentsRoute,
   VentureProjectIdWarRoomRoute: VentureProjectIdWarRoomRoute,
   ApiPublicBadgesIdRoute: ApiPublicBadgesIdRoute,
 }
